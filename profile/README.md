@@ -24,13 +24,13 @@ A decompiler built for agents and scripts · checked by running it · in your te
 </p>
 
 ```bash
-brew install fission-systems/tap/fission-cli        # or: curl -fsSL https://raw.githubusercontent.com/fission-systems/Fission/main/install.sh | sh
-fission_cli decomp ./app --addr 0x401130            # C for one function
+brew install fission-systems/tap/fission-cli
+fission_cli decomp ./app --addr 0x401130                        # C for one function
 fission_cli --contract v1 decomp ./app --addr 0x401130 --json   # the same, as JSON
-fission_cli verify ./app --addr 0x401130 --tier ground-truth   # run both and compare
+fission_cli verify ./app --addr 0x401130 --tier ground-truth    # run both and compare
 ```
 
-No install needed to look around: [**Fission Studio**](https://studio.fission-systems.dev) runs the same engine, compiled to WebAssembly, in the browser. The binary never leaves your machine.
+Other ways to install (script, `.deb`/`.rpm`, Cargo, release archives) are in the [Fission README](https://github.com/fission-systems/Fission#install). No install needed to look around: [**Fission Studio**](https://studio.fission-systems.dev) runs the same engine, compiled to WebAssembly, in the browser. The binary never leaves your machine.
 
 ### Repositories
 
