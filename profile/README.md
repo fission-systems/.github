@@ -9,7 +9,7 @@
 
 A decompiler built for agents and scripts · checked by running it · in your terminal or your browser
 
-[**Website**](https://fission-systems.dev) · [**Docs**](https://docs.fission-systems.dev) · [**Studio**](https://studio.fission-systems.dev) · [**Blog**](https://fission-systems.dev/blog/) · [**Discussions**](https://github.com/fission-systems/Fission/discussions)
+[**Website**](https://fission-systems.dev) · [**Docs**](https://docs.fission-systems.dev) · [**Studio**](https://studio.fission-systems.dev) · [**Blog**](https://fission-systems.dev/blog/) · [**Discussions**](https://github.com/fission-systems/Fission/discussions) · [**Discord**](https://discord.gg/grDMvFfDRx)
 
 </div>
 
@@ -53,7 +53,7 @@ Other ways to install (script, `.deb`/`.rpm`, Cargo, release archives) are in th
 
 ### Get involved
 
-Questions and ideas go to [Discussions](https://github.com/fission-systems/Fission/discussions); bugs, including wrong C, go to [issues](https://github.com/fission-systems/Fission/issues/new/choose). Start with the [contributing guide](https://github.com/fission-systems/Fission/blob/main/CONTRIBUTING.md). Report security problems privately, as the [security policy](https://github.com/fission-systems/Fission/blob/main/SECURITY.md) explains.
+Questions and ideas go to [Discussions](https://github.com/fission-systems/Fission/discussions), quick questions and chat to [Discord](https://discord.gg/grDMvFfDRx); bugs, including wrong C, go to [issues](https://github.com/fission-systems/Fission/issues/new/choose). Start with the [contributing guide](https://github.com/fission-systems/Fission/blob/main/CONTRIBUTING.md). Report security problems privately, as the [security policy](https://github.com/fission-systems/Fission/blob/main/SECURITY.md) explains.
 
 <div align="center">
 <sub>Apache-2.0 · made in Korea 🇰🇷</sub>
