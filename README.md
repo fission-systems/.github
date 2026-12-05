@@ -1,28 +1,17 @@
-# Fission Systems
+# fission-systems/.github
 
-**Agent-first reverse engineering infrastructure, built in Rust.**
+Organization-wide files for [fission-systems](https://github.com/fission-systems).
 
-Fission Systems develops open-source binary-analysis, decompilation, semantic-verification, and evaluation tooling. The organization's public GitHub landing page is defined by [`profile/README.md`](profile/README.md).
-
-## Projects
-
-| Repository | Role |
+| File | What it does |
 | --- | --- |
-| [Fission](https://github.com/fission-systems/Fission) | Rust-native, agent-first binary analysis and decompilation CLI |
-| [fission-benchmark](https://github.com/fission-systems/fission-benchmark) | Local, Fission-only DecBench-style evaluation and published results |
-| [fission-research](https://github.com/fission-systems/fission-research) | Experimental FSL/FIR semantic recovery and owned-specification research |
-| [fission-forge](https://github.com/fission-systems/fission-forge) | Experimental Rust/Candle neural decompiler training |
+| [`profile/README.md`](profile/README.md) | The landing page shown on the organization's GitHub profile |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Default code of conduct for every repository that has none of its own |
+| [`SECURITY.md`](SECURITY.md) | Default security policy: report vulnerabilities privately |
+| [`SUPPORT.md`](SUPPORT.md) | Default "where to ask" page |
 
-The shipped Fission pipeline uses its own Rust Sleigh runtime and downstream analysis. The FSL/FIR replacement path and neural decompilation are **research projects**, not shipped Fission capabilities.
+GitHub uses a file here only for a repository that has no file of the same kind.
+[Fission](https://github.com/fission-systems/Fission) has its own
+contributing guide, security policy and issue templates, and those take
+precedence there.
 
-## Where to start
-
-- [Organization profile](profile/README.md) — overview of the ecosystem, principles, and quick start.
-- [Fission README](https://github.com/fission-systems/Fission#readme) — installation, commands, current support, and architecture.
-- [Fission CLI reference](https://github.com/fission-systems/Fission/blob/main/docs/CLI.md) — available commands and machine-readable contract.
-- [Evaluation and limits](https://github.com/fission-systems/Fission/blob/main/docs/EVALUATION.md) — measured quality and known gaps.
-- [Contributing](https://github.com/fission-systems/Fission/blob/main/CONTRIBUTING.md) — development and collaboration.
-
-**Principles:** correctness before presentation, reproducible measurements, explicit limitations, and open development.
-
-For exact commands, platform support, and release claims, follow the [Fission repository](https://github.com/fission-systems/Fission) as the source of truth.
+Changes go through a pull request like any other repository.

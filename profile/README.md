@@ -1,100 +1,60 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/fission-systems/Fission/main/image/fission-logo.svg" alt="Fission Systems" width="680" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fission-systems/Fission/main/image/fission-logo-dark.svg" />
+  <img src="https://raw.githubusercontent.com/fission-systems/Fission/main/image/fission-logo.svg" alt="Fission" width="640" />
+</picture>
 
-# Fission Systems
+**Open-source reverse-engineering tools, written in Rust.**
 
-**Agent-first reverse engineering infrastructure, built in Rust.**
+A decompiler built for agents and scripts · checked by running it · in your terminal or your browser
 
-Binary analysis · Decompilation · Semantic verification · Reproducible evaluation
-
-[![Fission CI](https://github.com/fission-systems/Fission/actions/workflows/ci.yml/badge.svg)](https://github.com/fission-systems/Fission/actions/workflows/ci.yml)
-[![Fission release](https://img.shields.io/github/v/release/fission-systems/Fission?sort=semver)](https://github.com/fission-systems/Fission/releases/latest)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/fission-systems/Fission/blob/main/LICENSE)
-[![Rust](https://img.shields.io/badge/built%20with-Rust-orange?logo=rust)](https://github.com/fission-systems/Fission)
+[**Website**](https://fission-systems.dev) · [**Docs**](https://docs.fission-systems.dev) · [**Studio**](https://studio.fission-systems.dev) · [**Blog**](https://fission-systems.dev/blog/) · [**Discussions**](https://github.com/fission-systems/Fission/discussions)
 
 </div>
 
 ---
 
-We build open-source tools for examining compiled programs, recovering understandable code, and testing results against observable behavior. Our focus is **independent analysis pipelines, automation-friendly interfaces, and evidence-backed engineering**.
+### Fission
 
-## Fission: binary analysis and decompilation for agents
+[**Fission**](https://github.com/fission-systems/Fission) decompiles ELF, PE and Mach-O binaries to C. It lifts machine code through Ghidra's Sleigh processor specifications, read as data, and does everything after that in its own Rust code; it never runs Ghidra. Its interface is a command line with a versioned JSON contract and an MCP server, so an agent or a script can drive it as easily as a person can. `fission_cli verify` then runs the original machine code and the decompiled function in Fission's own emulator on the same inputs and reports whether they agree.
 
-[**Fission**](https://github.com/fission-systems/Fission) is a Rust-native CLI for reverse engineering binaries. It reads ELF, PE, and Mach-O files, lifts instructions using Ghidra Sleigh processor specifications through its **own Rust runtime**, and implements downstream analysis and C output in Rust. **It does not run Ghidra.**
-
-```text
-Binary (ELF / PE / Mach-O)
-    │
-    ▼
-Loader & static analysis
-    │
-    ▼
-Rust Sleigh runtime → P-code
-    │
-    ▼
-SSA · normalization · type recovery · CFG structuring
-    │
-    ▼
-C output · inspection · automation
-```
-
-| Capability | What it provides |
-| --- | --- |
-| **Decompilation** | C output, control-flow structuring, type recovery, function and reference analysis |
-| **Binary inspection** | Disassembly, strings, call graphs, cross-references, signatures, and patching |
-| **Execution & verification** | Emulation and bounded checks of decompiled behavior against machine-code execution; solver-backed checks for eligible cases |
-| **Agent-first CLI** | JSON output, versioned `--contract v1`, JSON Schema, stable error codes, and a built-in `skill` guide |
-| **Debugging & internals** | Native debugging where supported, sandboxing, and inspection of raw P-code and intermediate stages |
-
-Fission's current architecture combines published control-flow structuring approaches. Verification explicitly reports divergences and unsupported or inconclusive cases; it is **not** a blanket proof of correctness. Architecture support is measured per format and target; consult the [support matrix](https://github.com/fission-systems/Fission#what-it-reads).
-
-### Get started
-
-Install with [Homebrew](https://github.com/fission-systems/Fission#install) on macOS or Linux:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/fission-systems/Fission/main/docs/assets/demo/fission-demo.gif" alt="fission_cli listing functions, decompiling a switch next to its source, the same call through the JSON contract, and verify checking the result in the emulator" width="820" />
+</p>
 
 ```bash
-brew install fission-systems/tap/fission-cli
+brew install fission-systems/tap/fission-cli        # or: curl -fsSL https://raw.githubusercontent.com/fission-systems/Fission/main/install.sh | sh
+fission_cli decomp ./app --addr 0x401130            # C for one function
+fission_cli --contract v1 decomp ./app --addr 0x401130 --json   # the same, as JSON
+fission_cli verify ./app --addr 0x401130 --tier ground-truth   # run both and compare
 ```
 
-Then inspect a binary and decompile a function:
+No install needed to look around: [**Fission Studio**](https://studio.fission-systems.dev) runs the same engine, compiled to WebAssembly, in the browser. The binary never leaves your machine.
 
-```bash
-fission_cli info ./app
-fission_cli list ./app
-fission_cli decomp ./app --addr 0x401130
-fission_cli --contract v1 decomp ./app --addr 0x401130 --json
-```
+### Repositories
 
-Other installation paths include a verified install script, Cargo, and prebuilt releases. See the [quick start](https://github.com/fission-systems/Fission#quick-start), [CLI reference](https://github.com/fission-systems/Fission/blob/main/docs/CLI.md), and [agent interface](https://github.com/fission-systems/Fission#for-agents).
-
-## Ecosystem
-
-| Repository | Scope |
+| | |
 | --- | --- |
-| [**Fission**](https://github.com/fission-systems/Fission) | Product decompiler, binary analysis CLI, emulation, and verification |
-| [**fission-benchmark**](https://github.com/fission-systems/fission-benchmark) | **Fission-only**, locally run DecBench-style evaluation; [published results](https://fission-systems.github.io/fission-benchmark/) |
-| [**fission-research**](https://github.com/fission-systems/fission-research) | Experimental FSL/FIR semantics, owned instruction specifications, and bounded reconstruction/recompilation research; **not** a production replacement for the current Sleigh pipeline |
-| [**fission-forge**](https://github.com/fission-systems/fission-forge) | Rust/Candle research into a neural decompiler trained from scratch; training prototype, **not** a generally useful released model |
+| [**Fission**](https://github.com/fission-systems/Fission) | The decompiler and analysis CLI: loader, Sleigh lifter, IR, structuring, emulator, verifier, debugger, MCP server |
+| [**studio**](https://github.com/fission-systems/studio) | Fission Studio, the browser workbench at [studio.fission-systems.dev](https://studio.fission-systems.dev) |
+| [**freshbench**](https://github.com/fission-systems/freshbench) | FreshBench, a public static benchmark for decompilers that scores every tool the same way, at [bench.fission-systems.dev](https://bench.fission-systems.dev) |
+| [**homebrew-tap**](https://github.com/fission-systems/homebrew-tap) | `brew install fission-systems/tap/fission-cli` |
+| [**fission-data**](https://github.com/fission-systems/fission-data) | Function-ID databases installed next to the CLI, released with pinned hashes |
 
-## How we work
+**Experimental:** [fission-plugin-api](https://github.com/fission-systems/fission-plugin-api) (running IDA, Ghidra, Binary Ninja and angr plugins on Fission), [Fission-scan](https://github.com/fission-systems/Fission-scan) (local threat analysis), [fission-research](https://github.com/fission-systems/fission-research) (long-term research notes and prototypes). None of these is a released product yet.
 
-- **Correctness before presentation.** A plausible decompilation is not automatically a behaviorally correct one.
-- **Reproducibility by default.** Keep the corpus, toolchain, configuration, and evidence inspectable.
-- **Transparent evaluation.** Report unsupported cases, failures, and limitations alongside successes.
-- **Independent, composable tools.** Favor inspectable Rust components and interfaces that work for people, scripts, and agents.
-- **Research claims stay scoped.** Experimental FSL/FIR and neural work are distinct from shipped Fission capabilities.
+### How we work
 
-Our long-term work includes better semantic recovery and behavior-preserving reconstruction. Full source-project restoration and universal semantic equivalence are **not** current product guarantees.
+- **Correct before pretty.** Plausible-looking C is not the goal; C that does what the binary does is. A divergence found by `verify` outranks any benchmark score.
+- **Evidence, not adjectives.** Claims come with the command that measured them, the corpus, and the failures next to the successes.
+- **Our own code.** Few dependencies and no C++ bindings. Reference tools are read for their invariants, never linked or copied.
+- **Built for automation.** Every command speaks JSON with typed errors, so people, scripts and agents use the same interface.
 
-## Contribute and explore
+### Get involved
 
-Contributions, reproducible failures, and technical discussions are welcome. Start with [Fission's contributor guide](https://github.com/fission-systems/Fission/blob/main/CONTRIBUTING.md) and [agent/development rules](https://github.com/fission-systems/Fission/blob/main/AGENTS.md). Report security issues according to the [security policy](https://github.com/fission-systems/Fission/blob/main/SECURITY.md).
+Questions and ideas go to [Discussions](https://github.com/fission-systems/Fission/discussions); bugs, including wrong C, go to [issues](https://github.com/fission-systems/Fission/issues/new/choose). Start with the [contributing guide](https://github.com/fission-systems/Fission/blob/main/CONTRIBUTING.md). Report security problems privately, as the [security policy](https://github.com/fission-systems/Fission/blob/main/SECURITY.md) explains.
 
 <div align="center">
-
-**Built in Rust · Designed for agents · Evaluated on real binaries**
-
-[Source](https://github.com/fission-systems/Fission) · [Releases](https://github.com/fission-systems/Fission/releases) · [Evaluation](https://github.com/fission-systems/Fission/blob/main/docs/EVALUATION.md) · [Roadmap](https://github.com/fission-systems/Fission/blob/main/docs/roadmap/1.0-criteria.md)
-
+<sub>Apache-2.0 · made in Korea 🇰🇷</sub>
 </div>
