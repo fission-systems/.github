@@ -8,6 +8,7 @@ Organization-wide files for [fission-systems](https://github.com/fission-systems
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Default code of conduct for every repository that has none of its own |
 | [`SECURITY.md`](SECURITY.md) | Default security policy: report vulnerabilities privately |
 | [`SUPPORT.md`](SUPPORT.md) | Default "where to ask" page |
+| [`FUNDING.yml`](FUNDING.yml) | The Sponsor button (Patreon) on every repository |
 
 GitHub uses a file here only for a repository that has no file of the same kind.
 [Fission](https://github.com/fission-systems/Fission) has its own
