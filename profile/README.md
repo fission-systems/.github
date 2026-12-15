@@ -23,6 +23,10 @@ A decompiler built for agents and scripts · checked by running it · in your te
   <img src="https://raw.githubusercontent.com/fission-systems/Fission/main/docs/assets/demo/fission-demo.gif" alt="fission_cli listing functions, decompiling a switch next to its source, the same call through the JSON contract, and verify checking the result in the emulator" width="820" />
 </p>
 
+<!-- fission-release:begin v1.2.0 (scripts/profile_release.py writes this block) -->
+[![Latest release](https://img.shields.io/github/v/release/fission-systems/Fission?sort=semver&label=release)](https://github.com/fission-systems/Fission/releases/latest) Current release: **[v1.2.0](https://github.com/fission-systems/Fission/releases/tag/v1.2.0)** (2026-12-14) · [release notes](https://docs.fission-systems.dev/changelog/v1.2.0/) · [checksums](https://github.com/fission-systems/Fission/releases/download/v1.2.0/SHA256SUMS)
+<!-- fission-release:end -->
+
 ```bash
 brew install fission-systems/tap/fission-cli
 fission_cli decomp ./app --addr 0x401130                        # C for one function

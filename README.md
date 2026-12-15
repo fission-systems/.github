@@ -9,6 +9,7 @@ Organization-wide files for [fission-systems](https://github.com/fission-systems
 | [`SECURITY.md`](SECURITY.md) | Default security policy: report vulnerabilities privately |
 | [`SUPPORT.md`](SUPPORT.md) | Default "where to ask" page |
 | [`FUNDING.yml`](FUNDING.yml) | The Sponsor button (Patreon) on every repository |
+| [`scripts/profile_release.py`](scripts/profile_release.py), [`profile-release.yml`](.github/workflows/profile-release.yml) | Keep the profile's release line on the latest Fission release (dispatched by Fission's *Release downstream* workflow) and check the profile's links weekly. Do not edit the `fission-release` block by hand |
 
 GitHub uses a file here only for a repository that has no file of the same kind.
 [Fission](https://github.com/fission-systems/Fission) has its own
