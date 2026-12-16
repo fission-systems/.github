@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fission-systems/Fission/main/image/fission-logo-dark.svg" />
-  <img src="https://raw.githubusercontent.com/fission-systems/Fission/main/image/fission-logo.svg" alt="Fission" width="640" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fission-systems/Fission/36aa76fe8c1b323a6edaa7527f472fdeb76a7780/image/fission-logo-dark.svg" />
+  <img src="https://raw.githubusercontent.com/fission-systems/Fission/36aa76fe8c1b323a6edaa7527f472fdeb76a7780/image/fission-logo.svg" alt="Fission" width="640" />
 </picture>
 
 **Open-source reverse-engineering tools, written in Rust.**
